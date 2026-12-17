@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ckanext-sociest-theme"
+version = "0.1.0"
+description = "Modern Bootstrap 5 theme for SOCIEST CKAN 2.11 portal with ODKN and OpenAPI support"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."ckan.plugins"]
+sociest_theme = "ckanext.sociest_theme.plugin:SociestThemePlugin"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ckanext*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"ckanext.sociest_theme" = [
+    "templates/**/*.html",
+    "assets/**/*",
+    "public/**/*",
+]

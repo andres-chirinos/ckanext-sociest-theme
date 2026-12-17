@@ -1,0 +1,392 @@
+/* SOCIEST CKAN 2.11 Bootstrap 5 Theme
+ * Accessible civic open-data design system with ODKN & OpenAPI polish.
+ */
+
+@layer sociest-tokens, sociest-base, sociest-components;
+
+@layer sociest-tokens {
+  :root {
+    color-scheme: light;
+
+    /* Palette tokens — WCAG AA >= 4.5:1 text contrast, >= 3:1 UI contrast */
+    --sociest-navy-950: #0b1f33;
+    --sociest-navy-900: #0f2b46;
+    --sociest-navy-800: #163b5e;
+    --sociest-teal-700: #0c6e78;
+    --sociest-teal-600: #0e7f8a;
+    --sociest-teal-100: #e2f3f5;
+    --sociest-amber-600: #b45309;
+    --sociest-amber-500: #d97706;
+    --sociest-amber-100: #fef3c7;
+
+    --sociest-surface: #ffffff;
+    --sociest-surface-subtle: #f4f7fa;
+    --sociest-surface-muted: #e9eff5;
+    --sociest-border: #b8c7d9;
+    --sociest-border-subtle: #d5e0ec;
+
+    --sociest-text: #132233;
+    --sociest-text-muted: #425466;
+    --sociest-text-on-dark: #f8fafc;
+    --sociest-text-on-dark-muted: #cbd5e1;
+
+    /* Typography & rhythm */
+    --sociest-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sociest-radius-sm: 0.375rem;
+    --sociest-radius-md: 0.75rem;
+    --sociest-radius-lg: 1rem;
+    --sociest-shadow-sm: 0 1px 2px rgba(11, 31, 51, 0.08);
+    --sociest-shadow-md: 0 8px 24px rgba(11, 31, 51, 0.08);
+
+    /* Align Bootstrap 5 variables */
+    --bs-primary: var(--sociest-teal-700);
+    --bs-link-color: var(--sociest-teal-700);
+    --bs-link-hover-color: var(--sociest-navy-900);
+    --bs-body-color: var(--sociest-text);
+    --bs-body-bg: var(--sociest-surface-subtle);
+    --bs-body-font-family: var(--sociest-font-sans);
+  }
+}
+
+@layer sociest-base {
+  body {
+    font-family: var(--sociest-font-sans);
+    line-height: 1.5;
+    color: var(--sociest-text);
+    background-color: var(--sociest-surface-subtle);
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--sociest-navy-950);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--sociest-teal-700);
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--sociest-navy-900);
+  }
+
+  :where(a, button, input, select, textarea, .btn):focus-visible {
+    outline: 3px solid var(--sociest-amber-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer sociest-components {
+  /* Account masthead bar */
+  .account-masthead {
+    background-color: var(--sociest-navy-950);
+    color: var(--sociest-text-on-dark);
+    border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .account-masthead .account ul li a {
+    color: var(--sociest-text-on-dark-muted);
+    font-size: 0.875rem;
+    padding-block: 0.45rem;
+  }
+
+  .account-masthead .account ul li a:hover {
+    color: var(--sociest-text-on-dark);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Primary header / navbar */
+  .masthead {
+    background: linear-gradient(135deg, var(--sociest-navy-900) 0%, var(--sociest-navy-800) 60%, var(--sociest-teal-700) 100%);
+    color: var(--sociest-text-on-dark);
+    padding-block: 0.75rem;
+    box-shadow: var(--sociest-shadow-sm);
+  }
+
+  .masthead .navbar-brand,
+  .masthead hgroup h1 a,
+  .masthead hgroup h2 {
+    color: var(--sociest-text-on-dark);
+  }
+
+  .masthead .navigation .nav-pills .nav-link,
+  .masthead .nav-pills > li > a {
+    color: var(--sociest-text-on-dark);
+    font-weight: 500;
+    border-radius: var(--sociest-radius-sm);
+    min-block-size: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 0.9rem;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .masthead .navigation .nav-pills .nav-link:hover,
+  .masthead .nav-pills > li > a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--sociest-text-on-dark);
+  }
+
+  .masthead .navigation .nav-pills .nav-link.active,
+  .masthead .nav-pills > li.active > a {
+    background-color: var(--sociest-surface);
+    color: var(--sociest-navy-950);
+    font-weight: 600;
+  }
+
+  .masthead .site-search .form-control {
+    border-radius: var(--sociest-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    min-block-size: 2.4rem;
+  }
+
+  /* Homepage hero */
+  .homepage .hero {
+    background: linear-gradient(145deg, var(--sociest-navy-950) 0%, var(--sociest-navy-900) 55%, var(--sociest-teal-700) 100%);
+    color: var(--sociest-text-on-dark);
+    padding-block: clamp(2rem, 3vw + 1rem, 3.75rem);
+    border-block-end: 4px solid var(--sociest-amber-500);
+  }
+
+  .homepage .hero h1,
+  .homepage .hero .page-heading,
+  .homepage .hero h2,
+  .homepage .hero h3 {
+    color: var(--sociest-text-on-dark);
+    font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  }
+
+  .homepage .hero p {
+    color: var(--sociest-text-on-dark-muted);
+    max-inline-size: 62ch;
+    font-size: 1.05rem;
+  }
+
+  .sociest-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-end: 1rem;
+  }
+
+  .sociest-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.3rem;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: var(--sociest-text-on-dark);
+  }
+
+  /* Search box inside hero */
+  .homepage .hero .module-search,
+  .homepage .hero .box {
+    background-color: var(--sociest-surface);
+    color: var(--sociest-text);
+    border-radius: var(--sociest-radius-md);
+    border: 1px solid var(--sociest-border-subtle);
+    box-shadow: var(--sociest-shadow-md);
+    padding: 1.5rem;
+  }
+
+  .homepage .hero .module-search h3,
+  .homepage .hero .module-search .heading {
+    color: var(--sociest-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .homepage .hero .module-search .tags a.tag {
+    background-color: var(--sociest-teal-100);
+    color: var(--sociest-navy-950);
+    border: 1px solid var(--sociest-border);
+    border-radius: 999px;
+    padding-block: 0.2rem;
+    padding-inline: 0.7rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .homepage .hero .module-search .tags a.tag:hover {
+    background-color: var(--sociest-teal-700);
+    color: var(--sociest-text-on-dark);
+  }
+
+  /* Quick-access feature cards on homepage */
+  .sociest-quicklinks {
+    padding-block: 2rem 0.5rem;
+  }
+
+  .sociest-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .sociest-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: var(--sociest-surface);
+    border: 1px solid var(--sociest-border-subtle);
+    border-radius: var(--sociest-radius-md);
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--sociest-text);
+    box-shadow: var(--sociest-shadow-sm);
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  }
+
+  .sociest-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sociest-shadow-md);
+    border-color: var(--sociest-teal-700);
+    color: var(--sociest-text);
+  }
+
+  .sociest-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--sociest-radius-sm);
+    background-color: var(--sociest-teal-100);
+    color: var(--sociest-teal-700);
+    font-size: 1.15rem;
+  }
+
+  .sociest-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sociest-navy-950);
+  }
+
+  .sociest-card-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sociest-text-muted);
+  }
+
+  /* Core CKAN modules, cards & dataset listings */
+  .wrapper,
+  .module-narrow,
+  .homepage .module-feeds .box {
+    background-color: var(--sociest-surface);
+    border: 1px solid var(--sociest-border-subtle);
+    border-radius: var(--sociest-radius-md);
+    box-shadow: var(--sociest-shadow-sm);
+  }
+
+  .dataset-item {
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--sociest-border-subtle);
+  }
+
+  .dataset-item:last-child {
+    border-block-end: none;
+  }
+
+  .dataset-heading a {
+    color: var(--sociest-navy-950);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .dataset-heading a:hover {
+    color: var(--sociest-teal-700);
+    text-decoration: underline;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background-color: var(--sociest-teal-700);
+    border-color: var(--sociest-teal-700);
+    color: var(--sociest-text-on-dark);
+    font-weight: 600;
+    min-block-size: 2.35rem;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:focus-visible {
+    background-color: var(--sociest-navy-900);
+    border-color: var(--sociest-navy-900);
+    color: var(--sociest-text-on-dark);
+  }
+
+  /* Form controls — ensure WCAG 1.4.11 >= 3:1 border contrast */
+  .form-control,
+  .form-select {
+    border-color: var(--sociest-border);
+    border-radius: var(--sociest-radius-sm);
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: var(--sociest-teal-700);
+    box-shadow: 0 0 0 0.2rem rgba(12, 110, 120, 0.2);
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: var(--sociest-navy-950);
+    color: var(--sociest-text-on-dark-muted);
+    padding-block: 2.5rem;
+    margin-block-start: 2.5rem;
+    border-block-start: 3px solid var(--sociest-teal-700);
+  }
+
+  .site-footer a {
+    color: var(--sociest-text-on-dark);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--sociest-amber-100);
+    text-decoration: underline;
+  }
+
+  .site-footer .footer-links ul li {
+    margin-block-end: 0.4rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sociest-card,
+    .masthead .navigation .nav-pills .nav-link {
+      transition: none;
+    }
+
+    .sociest-card:hover {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .masthead,
+    .homepage .hero,
+    .site-footer,
+    .sociest-card,
+    .sociest-pill {
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .sociest-card:hover {
+      border-color: Highlight;
+    }
+  }
+}

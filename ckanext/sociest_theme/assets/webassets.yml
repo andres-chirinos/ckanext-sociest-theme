@@ -1,0 +1,4 @@
+css:
+  output: sociest_theme/%(version)s_sociest_theme.css
+  contents:
+    - css/sociest_theme.css

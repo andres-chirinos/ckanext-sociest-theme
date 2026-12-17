@@ -1,0 +1,84 @@
+{% ckan_extends %}
+
+{% block primary_content %}
+  <div role="main">
+    <div class="main hero">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            {% block promoted %}
+              <div class="sociest-hero-badges" aria-label="{{ _('Portal capabilities') }}">
+                <span class="sociest-pill">
+                  <i class="fa fa-shield" aria-hidden="true"></i>
+                  <span>ODKN v0.3</span>
+                </span>
+                <span class="sociest-pill">
+                  <i class="fa fa-code" aria-hidden="true"></i>
+                  <span>OpenAPI / Swagger</span>
+                </span>
+                <span class="sociest-pill">
+                  <i class="fa fa-globe" aria-hidden="true"></i>
+                  <span>DCAT &amp; GeoView</span>
+                </span>
+              </div>
+              {% snippet 'home/snippets/promoted.html' %}
+            {% endblock %}
+          </div>
+          <div class="col-lg-6">
+            {% block search %}
+              {% snippet 'home/snippets/search.html', search_facets=search_facets %}
+            {% endblock %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="sociest-quicklinks" aria-label="{{ _('Quick access') }}">
+      <div class="container">
+        <div class="sociest-card-grid">
+          <a class="sociest-card" href="{{ h.url_for('dataset.search') }}">
+            <span class="sociest-card-icon" aria-hidden="true"><i class="fa fa-database"></i></span>
+            <h2 class="sociest-card-title">{{ _('Datasets') }}</h2>
+            <p class="sociest-card-desc">{{ _('Explore open datasets, tabular resources, geospatial layers, and verified ODKN contracts.') }}</p>
+          </a>
+          <a class="sociest-card" href="{{ h.url_for('organization.index') }}">
+            <span class="sociest-card-icon" aria-hidden="true"><i class="fa fa-building"></i></span>
+            <h2 class="sociest-card-title">{{ _('Organizations') }}</h2>
+            <p class="sociest-card-desc">{{ _('Browse publishing institutions, teams, and curated dataset collections.') }}</p>
+          </a>
+          {% if h.sociest_plugin_enabled('openapi') %}
+          <a class="sociest-card" href="{{ h.url_for('openapi.openapi_index') }}">
+            <span class="sociest-card-icon" aria-hidden="true"><i class="fa fa-book"></i></span>
+            <h2 class="sociest-card-title">{{ _('OpenAPI / Swagger') }}</h2>
+            <p class="sociest-card-desc">{{ _('Interactive API documentation for CKAN Action API and DataStore SQL endpoints.') }}</p>
+          </a>
+          {% endif %}
+          {% if h.sociest_plugin_enabled('odkn') %}
+          <a class="sociest-card" href="/.well-known/odkn.json">
+            <span class="sociest-card-icon" aria-hidden="true"><i class="fa fa-key"></i></span>
+            <h2 class="sociest-card-title">{{ _('ODKN Discovery') }}</h2>
+            <p class="sociest-card-desc">{{ _('Signed Ed25519 trust manifest, TLP visibility metadata, and static mirror endpoints.') }}</p>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <div class="main module-feeds">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            {% block featured_group %}
+              {% snippet 'home/snippets/featured_group.html' %}
+            {% endblock %}
+          </div>
+          <div class="col-md-6">
+            {% block featured_organization %}
+              {% snippet 'home/snippets/featured_organization.html' %}
+            {% endblock %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% ckan_extends %}
+
+{% block footer_links %}
+  {{ super() }}
+  {% if h.sociest_plugin_enabled('openapi') %}
+    <li><a href="{{ h.url_for('openapi.openapi_index') }}">{{ _('OpenAPI Documentation') }}</a></li>
+  {% endif %}
+  {% if h.sociest_plugin_enabled('odkn') %}
+    <li><a href="/.well-known/odkn.json">{{ _('ODKN Discovery Manifest') }}</a></li>
+  {% endif %}
+{% endblock %}
